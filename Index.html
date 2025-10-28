@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blank Page</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<script>
+  let clickCount = 0;
+  const requiredClicks = 5;
+
+  document.body.addEventListener("click", (event) => {
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const distance = Math.hypot(event.clientX - centerX, event.clientY - centerY);
+
+    // Only count clicks that are near the center (within 100px radius)
+    if (distance < 100) {
+      clickCount++;
+      if (clickCount >= requiredClicks) {
+        clickCount = 0;
+        const newTab = window.open("about:blank", "_blank");
+        if (newTab) {
+          newTab.document.write(`
+            <html>
+              <head>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Loading...</title>
+                <style>
+                  html, body {
+                    margin: 0;
+                    height: 100%;
+                    width: 100%;
+                    overflow: hidden;
+                  }
+                  iframe {
+                    border: none;
+                    width: 100%;
+                    height: 100%;
+                  }
+                </style>
+              </head>
+              <body>
+                <iframe src="https://edgedcircles.com"></iframe>
+              </body>
+            </html>
+          `);
+        } else {
+          alert("Please allow pop-ups for this site.");
+        }
+      }
+    } else {
+      // Reset if user clicks outside the center
+      clickCount = 0;
+    }
+  });
+</script>
+</body>
+</html>
